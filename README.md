@@ -81,4 +81,3 @@ npm run db:migrate     # Apply migration
 - Check `.env.example` when adding new services
 - Keep components small and composable
 - Write tests for critical user flows
-

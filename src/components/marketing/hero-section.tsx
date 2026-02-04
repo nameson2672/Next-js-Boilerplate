@@ -6,7 +6,6 @@ import { AnimatedGroup } from '@/components/ui/animated-group';
 import { Button } from '@/components/ui/button';
 import { TextEffect } from '@/components/ui/text-effect';
 
-
 export default function HeroSection() {
   return (
     <>

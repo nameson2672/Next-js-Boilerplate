@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import { PostHogProvider } from '@/components/analytics/PostHogProvider';
 import { ThemeProvider } from '@/components/theme-provider';
 import '@/styles/global.css';
+import { ClerkProvider } from '@clerk/nextjs';
+import { shadcn } from '@clerk/themes';
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 
 export const metadata: Metadata = {
   icons: [
@@ -28,10 +31,13 @@ export const metadata: Metadata = {
   ],
 };
 
-
 export default async function RootLayout(props: {
   children: React.ReactNode;
 }) {
+  const signInUrl = '/sign-in';
+  const signUpUrl = '/sign-up';
+  const dashboardUrl = '/dashboard';
+  const afterSignOutUrl = '/';
   return (
     <html lang="en">
       <head>
@@ -42,19 +48,30 @@ export default async function RootLayout(props: {
         />
       </head>
       <body>
-
+        <ClerkProvider
+          appearance={{
+            theme: shadcn,
+            cssLayerName: 'clerk', // Ensure Clerk is compatible with Tailwind CSS v4
+          }}
+          signInUrl={signInUrl}
+          signUpUrl={signUpUrl}
+          signInFallbackRedirectUrl={dashboardUrl}
+          signUpFallbackRedirectUrl={dashboardUrl}
+          afterSignOutUrl={afterSignOutUrl}
+        >
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          <PostHogProvider>
+            <PostHogProvider>
+
             {props.children}
           </PostHogProvider>
 
         </ThemeProvider>
-
+          </ClerkProvider>
       </body>
     </html>
   );

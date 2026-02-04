@@ -1,4 +1,8 @@
+import { formRouter } from '@/server/api/routers/formRouter';
 import { postRouter } from '@/server/api/routers/postRouter';
+import { testimonialRouter } from '@/server/api/routers/testimonialRouter';
+import { wallOfLoveRouter } from '@/server/api/routers/wallOfLoveRouter';
+import { workspaceRouter } from '@/server/api/routers/workspaceRouter';
 import { createCallerFactory, createTRPCRouter } from '@/server/api/trpc';
 
 /**
@@ -8,6 +12,10 @@ import { createCallerFactory, createTRPCRouter } from '@/server/api/trpc';
  */
 export const appRouter = createTRPCRouter({
   post: postRouter,
+  workspace: workspaceRouter,
+  form: formRouter,
+  testimonial: testimonialRouter,
+  wallOfLove: wallOfLoveRouter,
 });
 
 // export type definition of API

@@ -1,6 +1,7 @@
 import { ClerkProvider } from '@clerk/nextjs';
 import { shadcn } from '@clerk/themes';
 import { TRPCReactProvider } from '../../trpc/react';
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 
 export default async function AuthLayout(props: {
   children: React.ReactNode;
@@ -23,6 +24,8 @@ export default async function AuthLayout(props: {
       afterSignOutUrl={afterSignOutUrl}
     >
       <TRPCReactProvider>
+        <ReactQueryDevtools initialIsOpen={false} />
+
         {props.children}
       </TRPCReactProvider>
     </ClerkProvider>
