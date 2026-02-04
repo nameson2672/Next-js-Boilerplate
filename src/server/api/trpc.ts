@@ -7,12 +7,12 @@
  * need to use are documented accordingly near the end.
  */
 
-import { auth } from '@clerk/nextjs/server';
 import { initTRPC, TRPCError } from '@trpc/server';
 import superjson from 'superjson';
 
-import { ZodError } from 'zod';
 import { db } from '@/lib/DB';
+import { ZodError } from 'zod';
+import { authContext } from './auth/context';
 
 /**
  * 1. CONTEXT
@@ -27,11 +27,10 @@ import { db } from '@/lib/DB';
  * @see https://trpc.io/docs/server/context
  */
 export const createTRPCContext = async (opts: { headers: Headers }) => {
-  const session = auth();
-
+  const { auth } = await authContext();
   return {
     db,
-    session,
+    auth,
     ...opts,
   };
 };
@@ -105,12 +104,12 @@ const timingMiddleware = t.middleware(async ({ next, path }) => {
 // Check if the user is signed in
 // Otherwise, throw an UNAUTHORIZED code
 const isAuthed = t.middleware(({ next, ctx }) => {
-  if (!ctx.session) {
+  if (!ctx.auth.userId) {
     throw new TRPCError({ code: 'UNAUTHORIZED' });
   }
   return next({
     ctx: {
-      auth: ctx.session,
+      auth: ctx.auth,
     },
   });
 });
